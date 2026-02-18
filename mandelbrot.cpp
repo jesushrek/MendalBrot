@@ -1,8 +1,8 @@
 #include <raylib.h>
 #include <cmath>
 
-constexpr int g_width { 1920 };
-constexpr int g_height { 1080 };
+constexpr int g_width { 900 };
+constexpr int g_height { 900 };
 int g_max_depth { 20 };
 
 struct View
@@ -55,7 +55,7 @@ Color getMandelBrot(Imaginary c)
 int main() 
 { 
     View view {};
-    InitWindow(0, 0, "mandelBrot");
+    InitWindow(g_width, g_height, "mandelBrot");
     SetTargetFPS(30);
 
     Image mendalBrot { GenImageColor(g_width, g_height, BLUE) };
@@ -68,25 +68,25 @@ int main()
     {
         if (IsKeyDown(KEY_A))
         { 
-            view.centreX += 0.1 / view.zoomLevel;
+            view.centreX += 0.11 / view.zoomLevel;
             needsZooming = true;
         }
 
         if (IsKeyDown(KEY_D))
         { 
-            view.centreX -= 0.1 / view.zoomLevel;
+            view.centreX -= 0.11 / view.zoomLevel;
             needsZooming = true;
         }
 
         if (IsKeyDown(KEY_W))
         { 
-            view.centreY += 0.1 / view.zoomLevel;
+            view.centreY += 0.11 / view.zoomLevel;
             needsZooming = true;
         }
 
         if (IsKeyDown(KEY_S))
         { 
-            view.centreY -= 0.1 / view.zoomLevel;
+            view.centreY -= 0.11 / view.zoomLevel;
             needsZooming = true;
         }
         if (IsKeyDown(KEY_K))
@@ -110,8 +110,8 @@ int main()
                     //0 0 converts to -2.0, 1.5
                     double range { 3.0 / view.zoomLevel };
                     Imaginary c { 
-                        .real = view.centreX + (static_cast<MandelbrotDouble>(j) / g_width - 0.5) * 3.0 / view.zoomLevel ,
-                            .imaginari = view.centreY + (static_cast<MandelbrotDouble>(i) / g_height - 0.5) * 2.0 / view.zoomLevel,
+                        .real = view.centreX + (static_cast<MandelbrotDouble>(j) / g_width - 0.5) * range / view.zoomLevel ,
+                            .imaginari = view.centreY + (static_cast<MandelbrotDouble>(i) / g_height - 0.5) * range / view.zoomLevel,
                     };
 
                     //float g_size { 9.0f };
